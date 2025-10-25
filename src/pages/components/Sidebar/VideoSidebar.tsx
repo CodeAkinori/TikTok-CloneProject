@@ -5,55 +5,52 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import ChatIcon from "@mui/icons-material/Chat";
 import ShareIcon from "@mui/icons-material/Share";
 
-function VideoSidebar({ likes, messages, shares, onShare, onMessageClick }) {
-  const [liked, setLiked] = useState(false); //define o estado "liked" como false e a função "setLiked" para alterar o valor
-  const [heartAnimation, setHeartAnimation] = useState(false); //define o estado "heartAnimation" como false e a função "setHeartAnimation" para alterar o valor
+type VideoSidebarProps = {
+  likes: number;
+  messages: number;
+  shares: number;
+  onShare: () => void;
+  onMessageClick: () => void;
+};
+
+const VideoSidebar: React.FC<VideoSidebarProps> = ({
+  likes,
+  messages,
+  shares,
+  onShare,
+  onMessageClick,
+}) => {
+  const [liked, setLiked] = useState(false);
+  const [heartAnimation, setHeartAnimation] = useState(false);
 
   const handleLike = () => {
-    setLiked(!liked); //inverte o valor de "liked"
+    setLiked(!liked);
 
     if (!liked) {
-      //se "liked" for false
-      setHeartAnimation(true); //define "heartAnimation" como true
-
-      setTimeout(() => {
-        //define um timer para executar a função abaixo após 1 segundo
-        setHeartAnimation(false); //define "heartAnimation" como false novamente
-      }, 1000);
+      setHeartAnimation(true);
+      setTimeout(() => setHeartAnimation(false), 1000);
     }
   };
 
   return (
     <div className="videoSidebar">
       <div className="videoSideBar__option" onClick={handleLike}>
-        {liked ? (
-          <FavoriteIcon fontSize="medium" />
-        ) : (
-          <FavoriteBorderIcon fontSize="medium" />
-        )}
-
-        <p>{liked ? likes + 1 : likes} </p>
-
-        {heartAnimation && (
-          <FavoriteIcon className="heart-animation" fontSize="large" />
-        )}
+        {liked ? <FavoriteIcon fontSize="medium" /> : <FavoriteBorderIcon fontSize="medium" />}
+        <p>{liked ? likes + 1 : likes}</p>
+        {heartAnimation && <FavoriteIcon className="heart-animation" fontSize="large" />}
       </div>
 
       <div className="videoSideBar__option" onClick={onMessageClick}>
-        {" "}
-        {}
-        <ChatIcon fontSize="medium" /> {}
-        <p> {messages} </p> {}
+        <ChatIcon fontSize="medium" />
+        <p>{messages}</p>
       </div>
 
       <div className="videoSideBar__option" onClick={onShare}>
-        {" "}
-        {}
-        <ShareIcon fontSize="medium" /> {}
-        <p>{shares}</p> {}
+        <ShareIcon fontSize="medium" />
+        <p>{shares}</p>
       </div>
     </div>
   );
-}
+};
 
 export default VideoSidebar;

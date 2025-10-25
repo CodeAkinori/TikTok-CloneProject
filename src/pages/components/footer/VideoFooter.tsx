@@ -2,9 +2,14 @@ import React from "react";
 import "./VideoFooter.css";
 import MusicNoteIcon from "@mui/icons-material/MusicNote";
 
-function VideoFooter({ name, description, music }) {
+type VideoFooterProps = {
+  name: string;
+  description: string;
+  music: string;
+};
+
+const VideoFooter: React.FC<VideoFooterProps> = ({ name, description, music }) => {
   return (
-    // Renderiza o componente
     <div className="videoFooter">
       <div className="videoFooter__text">
         <h3>@{name}</h3>
@@ -23,6 +28,6 @@ function VideoFooter({ name, description, music }) {
       />
     </div>
   );
-}
+};
 
 export default VideoFooter;
